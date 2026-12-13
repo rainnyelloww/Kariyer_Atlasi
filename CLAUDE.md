@@ -16,3 +16,13 @@ Detaylı mimari, veri sözlüğü ve fonksiyon haritası için `KARIYER_ATLASI_H
 - Simge gerekiyorsa emoji yerine `icon('<ad>')` yardımcısını kullan (`UI_ICONS` içinde tanımlı). Başlık ve buton başındaki emojiler `tidyDecorativeEmoji` tarafından zaten kaldırılır.
 - Animasyonlar kısa ve ince olmalı; `prefers-reduced-motion` desteği korunmalı.
 - Son oturumda yapılanlar ve bilinen eksikler için `KARIYER_ATLASI_HANDOFF.md` dosyasının 7. bölümüne bak.
+
+## Yayındaki artifact (her değişiklikten sonra zorunlu)
+Uygulama claude.ai üzerinde bir artifact olarak yayında. `kariyer_atlasi.html` dosyasında yapılan **her değişiklik**, iş bitip doğrulandıktan sonra bu artifact'e de yayınlanmalıdır. Yalnızca yerel dosyayı güncelleyip bırakma.
+
+- Artifact slug: `07391c15-b365-4396-9926-3ee1866a7a5e`
+- Link: https://claude.ai/artifact/1tjUfvme6CPGahUgKxU7dw
+- Nasıl: önce `get_artifact` ile güncel `version` ve `read` değerini al; sonra `publish_files` ile `kariyer_atlasi.html` dosyasını `as: "index.html"` olarak, `slug` ve `base_version` vererek yayınla. `read` değeri `users`, `org` veya `public` ise `shared_live` olarak aynısını geç (`public` ise `artifact_title` da gerekir).
+- Başlığı ve ikonu değiştirme; yayından sonra kullanıcıya linki ve neyin değiştiğini tek cümleyle bildir.
+- Paylaşılan sürüm eski bir sürüme sabitlenmişse kullanıcıya, claude.ai'daki Paylaş menüsünden paylaşılan sürümü ileri alması gerektiğini söyle.
+- Artifact proje sahibinin claude.ai hesabına aittir. Başka bir hesapla çalışılıyorsa yayın reddedilir; bu durumda kullanıcıya bildir, yeni artifact açmadan önce sor.

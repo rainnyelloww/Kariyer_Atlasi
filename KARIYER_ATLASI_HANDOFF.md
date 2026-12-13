@@ -70,7 +70,8 @@ Uygulamadaki tüm içerik, temel mantıktan ayrıştırılmış sabit veri yapı
 | `PROFESSIONS` | `Array(150)` | `RAW_PROFESSIONS` üzerinden türetilen yapılandırılmış meslek nesneleri |
 | `CITIES` | `Array(10)` | `{ id, name, short, color, bgLight, accent, icon, themeDesc }` |
 | `KESFET_PLUS` | `Array(30)` | `{ id, name, type, tags[], desc, path }` – Meslek/Uzmanlık Alanı ayrımıyla 30 disiplinler arası alan |
-| `CUSTOM_SIMULATIONS` | `Object` | Belirli meslekler (`doktor`, `yazilim_gelistirici`) için özelleştirilmiş tek aşamalı simülasyonlar |
+| `CUSTOM_SIMULATIONS` | `Object` | 150 mesleğin hepsi için özel tek aşamalı simülasyon (`facts` dizisi "Vaka bilgileri" kartı olarak gösterilir) |
+| `PROFESSION_INSIGHTS` | `Object` | Genel Bakış sekmesi için her mesleğin `day` (3 adım), `env` (çalışma ortamı) ve `tools` (4 araç) bilgisi |
 | `CITY_SVG_MAP` | `Object` | Şehir ID'sine göre simülasyon belge SVG tipini eşler |
 | `ANALYSIS_QUESTIONS` | `Array(16)` | 16 soruluk kişisel analiz testi (`{ id, dim, text, options[{ label, tags[], wp }] }`) |
 | `HEALTH_CATEGORIES` | `Array(10)` | 10 geniş fiziksel/kronik sağlık kategorisi |
@@ -144,7 +145,7 @@ Uygulamadaki tüm içerik, temel mantıktan ayrıştırılmış sabit veri yapı
 ## 6. Genişletme ve Bakım Kuralları
 
 1. **Yeni Meslek Ekleme:** `RAW_PROFESSIONS` dizisine aynı 10 elemanlı formatta yeni bir satır eklemek yeterlidir; katalog, harita, arama, karşılaştırma ve simülasyon otomatik olarak yeni mesleği tanır.
-2. **Özel Simülasyon Ekleme:** `CUSTOM_SIMULATIONS` nesnesine ilgili `profId` ile `{ title, context, svgType, question, hint, placeholder, keywords, criteria, sampleApproach }` eklenir.
+2. **Özel Simülasyon Ekleme:** `CUSTOM_SIMULATIONS` nesnesine ilgili `profId` ile `{ title, context, facts: [[etiket, değer] x3], question, hint, keywords, criteria, sampleApproach }` eklenir (`placeholder` varsayılan gelir; `facts` yoksa `svgType` görseli kullanılır). Genel Bakış içeriği için `PROFESSION_INSIGHTS` nesnesine de `{ day, env, tools }` kaydı eklenmelidir.
 3. **Etik ve Doğruluk Sınırları:**
    - Keşif Uyumu puanı bilimsel psikometrik test veya yeterlilik ölçümü olarak sunulmaz.
    - Sağlık kategorileri kesin resmî eleme kararı değildir; ruhsal sağlık kategorisi eklenmez.
@@ -179,7 +180,7 @@ Eski tablo kaldırıldı. Yardımcı fonksiyonlar:
 
 ### D. Bilinen Eksikler ve Önerilen Sonraki İşler
 1. **Simülasyon değerlendiricisi (`evaluateSingleStageSimulation`) yüzeysel.** Yalnızca kelime sayısı ve anahtar kelime eşleşmesine bakıyor; anlamsız bir anahtar kelime listesi de övgü alıyor ve olumsuz geri bildirim hiç verilmiyor.
-2. **Özel simülasyon sayısı az.** 150 mesleğin 148'i aynı şablondan üretiliyor; yalnızca `doktor` ve `yazilim_gelistirici` için özel senaryo var. Her şehre en az 1–2 özel simülasyon eklenmeli.
+2. ~~Özel simülasyon sayısı az.~~ **Çözüldü:** 150 mesleğin hepsine özel senaryo ve Genel Bakış içeriği (`PROFESSION_INSIGHTS`) eklendi. Anahtar kelimeler Türkçe kök olarak yazıldı (ör. `ölç`, `doğrula`); `includes` ile eşleşir.
 3. **Varsayılan uyum puanları birbirine çok yakın.** Kullanıcı hiçbir seçim yapmamışken bütün meslekler yaklaşık %58–69 aralığında kalıyor.
 4. **Serbest metin analizinde yanlış eşleşme.** "yazmak" kelimesi edebiyat etiketine −0,5 veriyor (kök kelime eşleşmesi).
 5. **Sağlık kuralları az.** `HEALTH_RULES` 150 meslekten yalnızca 14'ünü kapsıyor.
@@ -198,3 +199,8 @@ Projede test altyapısı yok. Değişiklik sonrası:
 - Lisans dosyası (ör. MIT) eklenmedi; karar proje sahibinde.
 - README'ye ekran görüntüsü eklenmedi.
 - Git deposu başlatıldı (`main` dalı), ancak henüz commit yok ve uzak depo (remote) tanımlı değil.
+
+### G. Yayındaki Artifact
+- Uygulama claude.ai artifact'i olarak yayınlandı: https://claude.ai/artifact/1tjUfvme6CPGahUgKxU7dw (slug `07391c15-b365-4396-9926-3ee1866a7a5e`).
+- Kural: `kariyer_atlasi.html` dosyasındaki her değişiklik bu artifact'e de yeniden yayınlanır. Adımlar `CLAUDE.md` / `AGENTS.md` içindeki "Yayındaki artifact" bölümünde.
+- Artifact'e arama için `<meta name="claude:search">` etiketi eklendi; sayfa içeriği değişirse bu açıklama da güncel tutulmalı.
