@@ -11,6 +11,15 @@ Bu proje tek dosyalık bir HTML/CSS/Vanilla JS uygulamasıdır (`kariyer_atlasi.
 
 Detaylı mimari, veri sözlüğü ve fonksiyon haritası için `KARIYER_ATLASI_HANDOFF.md` dosyasına bak.
 
+## Git iş akışı (zorunlu, birden fazla kişi çalışıyor)
+Bu depoda birden fazla kişi ve yapay zekâ aracı çalışıyor. Güncel olmayan bir kopya üzerinde çalışmak başkasının emeğini silebilir.
+
+1. **İşe başlamadan önce** mutlaka `git pull --rebase origin main` çalıştır. Komut hata verirse dosyalara dokunmadan önce kullanıcıya bildir.
+2. **Commit ve push etmeden hemen önce** tekrar `git pull --rebase origin main` çalıştır.
+3. **Çakışma (conflict) çıkarsa** iki tarafın değişikliklerini de koru. Hangisinin doğru olduğundan emin değilsen kullanıcıya sor; başkasının değişikliğini silerek çakışmayı “çözme”.
+4. **`git push --force`, `--force-with-lease`, `git reset --hard` ve geçmişi yeniden yazan komutları asla kullanma.** Push reddedilirse (`rejected`, `non-fast-forward`) adım 2'yi uygula ve yeniden dene.
+5. Uzak depoda olmayan büyük değişiklikleri uzun süre bekletme; küçük ve sık commit at, hemen push et.
+
 ## Arayüz kuralları
 - Birincil buton rengi tektir: `bg-indigo-600 hover:bg-indigo-700`. Yeni gradyan, turuncu veya siyah buton ekleme.
 - Simge gerekiyorsa emoji yerine `icon('<ad>')` yardımcısını kullan (`UI_ICONS` içinde tanımlı). Başlık ve buton başındaki emojiler `tidyDecorativeEmoji` tarafından zaten kaldırılır.

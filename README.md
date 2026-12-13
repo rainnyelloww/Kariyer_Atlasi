@@ -72,6 +72,7 @@ Kariyer_Atlasi/
 ├── KARIYER_ATLASI_HANDOFF.md    # Teknik mimari, veri sözlüğü ve fonksiyon haritası
 ├── AGENTS.md                    # Yapay zekâ kod ajanları için proje kuralları (genel standart)
 ├── CLAUDE.md                    # Aynı proje kuralları (Claude Code için)
+├── GEMINI.md                    # Gemini CLI için kısa talimat (AGENTS.md'ye yönlendirir)
 ├── .gitignore                   # Git yoksayma kuralları
 ├── .gitattributes               # Satır sonu (LF) ve ikili dosya ayarları
 └── README.md                    # Proje tanıtım ve kurulum rehberi
@@ -196,6 +197,8 @@ Uygulamayı doğrudan internet üzerinden ücretsiz yayınlamak için:
 ## 🤝 Katkı Sağlama
 
 Projeye katkıda bulunurken şu kurallara dikkat edin:
+
+> **⚠️ Önce pull:** Bu depoda birden fazla kişi çalışıyor. Her çalışmaya başlamadan önce ve commit atmadan hemen önce `git pull --rebase origin main` çalıştırın. `git push --force` kullanmayın; push reddedilirse önce tekrar pull yapın.
 
 - **Yeni meslek eklemek:** `kariyer_atlasi.html` içindeki `RAW_PROFESSIONS` dizisine aynı formatta yeni bir kayıt ekleyin. Katalog, harita, arama, karşılaştırma ve simülasyon yeni mesleği otomatik olarak tanır.
 - **Özel simülasyon eklemek:** `CUSTOM_SIMULATIONS` nesnesine meslek kimliğiyle (`profId`) yeni bir kayıt ekleyin.
